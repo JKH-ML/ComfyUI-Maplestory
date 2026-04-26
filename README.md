@@ -17,49 +17,55 @@
 - 이미지: character_image
 
 <예시>
-아래는 예시 입니다. (닉네임:도퍄)
+아래는 예시 입니다. (닉네임:캐릭터명)
 
 - 캐릭터 식별자 조회
 
 요청
+```
 curl -X 'GET' \
- 'https://open.api.nexon.com/maplestory/v1/id?character_name=%EB%8F%84%ED%8D%84' \
+ 'https://open.api.nexon.com/maplestory/v1/id?character_name=캐릭터명' \
  -H 'accept: application/json' \
- -H 'x-nxopen-api-key: live_6e97568399c555c37219677749db361c9eb42b3992c7013d96c6729fc9b7bec5c5f13ef0ee37522ba6d06225f0499c1c'
+ -H 'x-nxopen-api-key: YOUR_API_KEY'
+```
 
 응답
+```json
 {
-"ocid": "7ed528e412cff1ab9c4438098fa36a8d"
+  "ocid": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 }
+```
 
 - 기본 정보 조회
   (조회 기준일은 KST 기준, YYYY-MM-DD 형식의 optional query)
 
 요청
-
+```
 curl -X 'GET' \
- 'https://open.api.nexon.com/maplestory/v1/character/basic?ocid=7ed528e412cff1ab9c4438098fa36a8d&date=2025-01-19' \
+ 'https://open.api.nexon.com/maplestory/v1/character/basic?ocid=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&date=2025-01-19' \
  -H 'accept: application/json' \
- -H 'x-nxopen-api-key: live_6e97568399c555c37219677749db361c9eb42b3992c7013d96c6729fc9b7bec5c5f13ef0ee37522ba6d06225f0499c1c'
+ -H 'x-nxopen-api-key: YOUR_API_KEY'
+```
 
 응답
-
+```json
 {
-"date": "2025-01-19T00:00+09:00",
-"character_name": "도퍄",
-"world_name": "크로아",
-"character_gender": "여",
-"character_class": "아크메이지(불,독)",
-"character_class_level": "6",
-"character_level": 291,
-"character_exp": 84572237590417,
-"character_exp_rate": "26.124",
-"character_guild_name": "라이",
-"character_image": "https://open.api.nexon.com/static/maplestory/character/look/DCHMIBPINBNICCLPPIAHCDIBOEPFDEDMAPBNKGBJEBOEDJNEHILMKGONJBGCLEJBJLMKDINMBGLDPMMNLMDJPOBFDCLCKEBEOIIFKEANJBENIIBBCNPGMGAMOBFLDELHJFFBKOMOGFOOFBNOJMMHEIEKKABDFDKKLLPCNHPKEPEMIDLCIGBGBBIGAHKEJCDEHLHNMJFGGDDNKPIGJIOEMNHKLLNADEGNGOPDAKPDFEOIJDFBEMEIKMJCOMKMFCPG?wmotion=W00",
-"character_date_create": "2021-06-17T00:00+09:00",
-"access_flag": "true",
-"liberation_quest_clear": "1"
+  "date": "2025-01-19T00:00+09:00",
+  "character_name": "캐릭터명",
+  "world_name": "월드명",
+  "character_gender": "여",
+  "character_class": "아크메이지(불,독)",
+  "character_class_level": "6",
+  "character_level": 291,
+  "character_exp": 84572237590417,
+  "character_exp_rate": "26.124",
+  "character_guild_name": "길드명",
+  "character_image": "https://open.api.nexon.com/static/maplestory/character/look/ABCDEFG?wmotion=W00",
+  "character_date_create": "2021-06-17T00:00+09:00",
+  "access_flag": "true",
+  "liberation_quest_clear": "1"
 }
+```
 
 여기에서 character_image는 아래의 내용을 활용할 수 있다.
 
